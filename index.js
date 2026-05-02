@@ -5,7 +5,11 @@ const { Pool } = require('pg');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: '*', 
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
+}));
 app.use(express.json());
 
 const pool = new Pool({
@@ -113,4 +117,4 @@ app.post('/api/watched', async (req, res) => {
 //  console.log(`Server is running on http://localhost:${PORT}`);
 //});
 
-module.exports
+module.exports = app;
